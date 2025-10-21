@@ -1,0 +1,83 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+.header {
+  @include container;
+}
+
+.nav {
+  ul {
+    list-style: none;
+    display: flex;
+    gap: $space-4;
+  }
+  a {
+    text-decoration: none;
+    color: $primary;
+    &.link-cta {
+      @include btn($danger);
+    }
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: $space-5 * 2;
+  background: url("https://picsum.photos/seed/cafe/1200/500") center/cover no-repeat;
+  .hero__tile{
+    font-size: 2.25rem;
+    color:$text;
+  }
+  .btn-cta{
+    @include btn($success)
+  }
+}
+
+.products{
+    @include container;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:$space-4;
+    .card{
+        @include card;
+    }
+    .card--dark{
+        background-color: #34495e;
+        color:#ecf0f1;
+    }
+    .card--light{
+        background-color: #ecf0f1;
+        color:$text;
+    }
+    .card__title{
+        font-size:1.25rem;
+        font-weight: 500;
+        border-bottom: 3px dashed $primary;
+        margin-bottom: $space-3;
+    }
+    .card__text{
+        line-height: 1.5;
+    }
+    .btn-primary{
+        @include btn($primary)
+    }
+}
+footer{
+    background: #111;
+    color: #eee;
+    text-align: center;
+    padding:$space-4
+}
+@include responsive($bp-md){
+    .products{
+        grid-template-columns: 1fr;
+    }
+}
